@@ -1,0 +1,22 @@
+{
+	"name": "brigade-social-share",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Brigade Social Share Buttons for WordPress by BrigadeThemes.",
+	"author": "BrigadeThemes",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build admin=./admin/src/index.js editor=./admin/src/editor.js block=./blocks/buttons/index.js && node bin/minify.mjs",
+		"start": "wp-scripts start admin=./admin/src/index.js editor=./admin/src/editor.js block=./blocks/buttons/index.js",
+		"minify": "node bin/minify.mjs",
+		"package": "npm run build && bash bin/package.sh",
+		"size": "node bin/minify.mjs --report",
+		"lint:js": "wp-scripts lint-js admin/src blocks public/js/brigade-share.js",
+		"lint:css": "wp-scripts lint-style \"admin/src/**/*.scss\"",
+		"test:e2e": "wp-scripts test-playwright",
+		"make-pot": "wp i18n make-pot . languages/brigade-social-share.pot --exclude=node_modules,build,tests"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^30.0.0"
+	}
+}

@@ -1,0 +1,96 @@
+/* Brigade Share – front end. Custom properties drive every design option. */
+.bss{--bss-h:40px;--bss-fs:14px;--bss-r:6px;--bss-gap:8px;--bss-ink:#232439;--bss-muted:#6d7174;--bss-line:#d5d8da;margin:1.5em 0;font-weight:700;line-height:1}
+.bss--size-s{--bss-h:32px;--bss-fs:12px}
+.bss--size-l{--bss-h:48px;--bss-fs:15px}
+.bss--shape-square{--bss-r:0}
+.bss--shape-circle,.bss--shape-pill{--bss-r:999px}
+.bss__head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 10px;font-size:14px}
+.bss__total{opacity:.75;font-size:13px}
+.bss__list{display:flex;flex-wrap:wrap;gap:var(--bss-gap);margin:0;padding:0;list-style:none}
+.bss__item{margin:0;padding:0;list-style:none}
+.bss__item::before,.bss__item::marker{content:none}
+.bss__btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;height:var(--bss-h);min-width:var(--bss-h);padding:0 calc(var(--bss-h)*.35);margin:0;border:2px solid var(--bss-c);border-radius:var(--bss-r);background:var(--bss-c);font:inherit;font-size:var(--bss-fs);font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,box-shadow .15s ease,filter .15s ease,background-color .15s ease,color .15s ease}
+/* Text color comes from --bss-fg with enough specificity to beat theme link rules like `.entry-content a:hover`. */
+.bss .bss__list .bss__btn,.bss .bss__list .bss__btn:is(:link,:visited,:hover,:focus,:active){color:var(--bss-fg,#fff);text-decoration:none;text-shadow:none}
+.bss .bss__list .bss__btn:not(:hover){box-shadow:none}
+.bss__btn:focus-visible{outline:3px solid var(--bss-ink);outline-offset:2px}
+.bss__icon{display:inline-flex;align-items:center;justify-content:center;min-width:1.2em;font-size:calc(var(--bss-fs) + 1px);font-weight:800}
+.bss__icon svg{width:1.1em;height:1.1em}
+.bss--icons .bss__btn{width:var(--bss-h);padding:0}
+/* Styles */
+.bss--style-outline .bss__btn{--bss-fg:var(--bss-c);background:#fff}
+.bss--style-minimal .bss__btn{--bss-fg:#4b5563;background:#fff;border:1px solid var(--bss-line)}
+.bss--style-minimal .bss__btn:hover,.bss--style-minimal .bss__btn:focus-visible{--bss-fg:var(--bss-c);border-color:var(--bss-c)}
+.bss--style-tint .bss__btn{--bss-fg:var(--bss-c);--bss-r:8px;border-color:transparent;background:#f2f6f6;background:color-mix(in srgb,var(--bss-c) 10%,#fff)}
+.bss--style-tiles .bss__btn{flex-direction:column;gap:6px;width:72px;height:72px;padding:0;font-size:12px}
+.bss--style-tiles .bss__icon{font-size:20px}
+.bss__btn--more{--bss-c:#6d7174}
+.bss--style-solid .bss__btn--more,.bss--style-tiles .bss__btn--more{--bss-fg:var(--bss-ink);background:#f2f6f6;border:1.5px solid var(--bss-line)}
+/* Full-width layout */
+.bss--layout-fill .bss__list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr));gap:6px}
+.bss--layout-fill .bss__btn{width:100%}
+/* Hover effects */
+.bss--hover-lift .bss__list .bss__btn:hover{transform:translateY(-2px);box-shadow:0 2px 6px rgba(35,36,57,.18)}
+.bss--hover-darken .bss__btn:hover{filter:brightness(.9)}
+.bss--hover-grow .bss__btn:hover{transform:scale(1.06)}
+.bss--hover-shine .bss__btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.bss--hover-shine .bss__btn:hover::after{transform:translateX(120%);transition:transform .6s ease}
+.bss--anim-lively .bss__btn:hover .bss__icon{animation:bss-wiggle .45s ease}
+/* Click press + ripple */
+.bss--anim-subtle .bss__btn:active,.bss--anim-lively .bss__btn:active{transform:scale(.96)}
+.bss__ripple{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none;animation:bss-ripple .5s ease-out forwards}
+/* Entrance: only when JS is present, so markup is always visible without it */
+.bss-js .bss--anim-subtle:not(.bss--sidebar) .bss__item,.bss-js .bss--anim-lively:not(.bss--sidebar) .bss__item{opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease;transition-delay:calc(var(--bss-i,0)*40ms)}
+.bss-js .bss--seen .bss__item{opacity:1!important;transform:none!important}
+/* Copy link done state */
+.bss .bss__btn.is-copied{--bss-fg:#fff;background:#1f6f5c;border-color:#1f6f5c}
+/* Device visibility and overflow */
+.bss-js .bss__item--overflow,.bss__item--native-only,.bss__item--native{display:none}
+.bss-can-share .bss__item--native,.bss-can-share .bss__item--native-only{display:block}
+@media (min-width:783px){.bss__item--mobile,.bss-can-share .bss__item--native-only{display:none}}
+@media (max-width:782px){.bss__item--desktop{display:none}}
+/* Phones: one row of equal icon buttons that wraps only when there are many */
+@media (max-width:480px){.bss:not(.bss--sidebar):not(.bss--style-tiles):not(.bss--layout-fill) .bss__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}.bss:not(.bss--sidebar):not(.bss--style-tiles):not(.bss--layout-fill) .bss__btn{width:100%;min-width:44px;height:44px;padding:0}.bss:not(.bss--sidebar):not(.bss--style-tiles):not(.bss--layout-fill) .bss__label{display:none}.bss--layout-fill .bss__list{grid-template-columns:repeat(auto-fit,minmax(min(100%,80px),1fr))}}
+/* Floating sidebar */
+.bss--sidebar{position:fixed;top:50%;z-index:9990;display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;padding:10px 8px;background:#fff;border-radius:6px;box-shadow:0 10px 28px rgba(35,36,57,.12);transform:translate(-130%,-50%);opacity:0;visibility:hidden;transition:transform .3s ease,opacity .3s ease,visibility 0s .3s}
+.bss--sidebar.bss--side-left{left:16px}
+.bss--sidebar.bss--side-right{right:16px;transform:translate(130%,-50%)}
+.bss--sidebar.bss--in{transform:translate(0,-50%);opacity:1;visibility:visible;transition:transform .3s ease,opacity .3s ease}
+.bss-js .bss--sidebar:not(.bss--in){pointer-events:none}
+.bss--sidebar .bss__list{flex-direction:column;gap:6px}
+.bss__total-box{display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 0 8px;margin-bottom:2px;border-bottom:1px solid #ebeced;color:var(--bss-ink)}
+.bss__total-num{font-size:18px;font-weight:800}
+.bss__total-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--bss-muted)}
+html:not(.bss-js) .bss--sidebar{position:static;transform:none;opacity:1;visibility:visible;flex-direction:row;box-shadow:none}
+/* Bottom sheet */
+.bss-sheet{position:fixed;inset:0;z-index:99999;display:flex;align-items:flex-end;justify-content:center}
+.bss-sheet[hidden]{display:none}
+.bss-sheet__backdrop{position:absolute;inset:0;background:rgba(35,36,57,.45);animation:bss-fade .2s ease}
+.bss-sheet__panel{position:relative;box-sizing:border-box;width:100%;max-width:520px;max-height:85vh;overflow:auto;padding:12px 20px 24px;background:#fff;color:var(--bss-ink,#232439);border-radius:6px 6px 0 0;box-shadow:0 -8px 24px rgba(35,36,57,.12);animation:bss-up .25s ease;font-weight:700}
+.bss-sheet__grip{width:40px;height:4px;margin:0 auto 12px;border-radius:4px;background:#d5d8da}
+.bss-sheet__top{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.bss-sheet__title{margin:0;font-size:18px;line-height:1.3;color:inherit}
+.bss-sheet__sub{display:block;margin-top:4px;font-size:13px;font-weight:600;color:#6d7174}
+.bss-sheet__close{flex-shrink:0;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-6px -10px 0 auto;padding:0;border:0;border-radius:6px;background:transparent;color:inherit;font-size:18px;cursor:pointer}
+.bss-sheet__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.bss-sheet__grid .bss__item{display:block!important}
+.bss-sheet__grid .bss__btn{flex-direction:column;gap:8px;width:100%;height:auto;min-height:84px;padding:12px 4px;border:0;border-radius:6px;background:transparent;font-size:13px;white-space:normal;text-align:center}
+.bss-sheet .bss-sheet__grid .bss__btn,.bss-sheet .bss-sheet__grid .bss__btn:is(:link,:visited,:hover,:focus,:active){color:#232439;text-decoration:none}
+.bss-sheet__grid .bss__btn:hover{background:#f2f6f6;transform:none;box-shadow:none}
+.bss-sheet__grid .bss__icon{width:44px;height:44px;border-radius:6px;background:var(--bss-c);color:#fff;font-size:15px}
+.bss-sheet__grid .bss__label{display:block}
+.bss-sheet__copy{display:flex;align-items:center;gap:10px;margin-top:16px;padding:8px 8px 8px 14px;border:1px solid #ebeced;border-radius:6px;background:#f2f6f6;font-size:13px;font-weight:600}
+.bss-sheet__url{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#6d7174}
+.bss-sheet__copy button,.bss-sheet__native{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#232439;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.bss-sheet__native{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;border:1.5px solid #d5d8da;background:#fff;color:#232439}
+.bss-sheet button:focus-visible,.bss-sheet a:focus-visible{outline:3px solid #232439;outline-offset:2px}
+/* Toast */
+.bss-toast{position:fixed;left:50%;bottom:24px;z-index:100000;display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:6px;background:#232439;color:#fff;font-size:14px;font-weight:700;line-height:1.2;box-shadow:0 10px 28px rgba(35,36,57,.2);transform:translate(-50%,0);animation:bss-toast .25s ease}
+.bss-toast svg{width:16px;height:16px;color:#c5ebe9}
+@keyframes bss-ripple{to{transform:scale(14);opacity:0}}
+@keyframes bss-wiggle{25%{transform:rotate(-12deg)}50%{transform:rotate(10deg) scale(1.1)}75%{transform:rotate(-4deg)}}
+@keyframes bss-fade{from{opacity:0}}
+@keyframes bss-up{from{transform:translateY(100%)}}
+@keyframes bss-toast{from{opacity:0;transform:translate(-50%,10px)}}
+@media (prefers-reduced-motion:reduce){.bss *,.bss,.bss-sheet *,.bss-toast{animation:none!important;transition:none!important}.bss-js .bss .bss__item{opacity:1;transform:none}.bss__btn:hover,.bss__btn:active{transform:none!important}}
+@media print{.bss,.bss-sheet,.bss-toast{display:none!important}}
